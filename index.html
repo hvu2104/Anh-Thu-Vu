@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nét Áo Rồng Tiên – Khám phá và trải nghiệm cổ phục Việt</title>
+<meta name="description" content="Nền tảng tìm hiểu, thử đồ AI, bản đồ tiệm thuê và ưu đãi Student & Tourist Pass cho cổ phục Việt Nam. Dự án của Nhóm 117 – ULIS, ĐHQGHN.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='%23B0281F'/%3E%3Cpath d='M20 14 L32 34 L44 14 M32 34 L32 52' stroke='%23E7E2D3' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cham:#1E2752; --cham-2:#2A3570; --do:#E7E2D3; --do-2:#F2EEE3;
+  --son:#B0281F; --hoe:#D4A11E; --tre:#3D6648; --muc:#1B1915;
+  --serif:"Alegreya",Georgia,serif; --sans:"Be Vietnam Pro",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font:400 1.0625rem/1.65 var(--sans);color:var(--muc);background:var(--do)}
+img,video,iframe{max-width:100%;display:block}
+[hidden]{display:none!important}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15;margin:0}
+h2{font-size:clamp(2rem,4.5vw,3.1rem);letter-spacing:-.01em}
+h3{font-size:1.5rem}
+p{margin:0 0 1em}
+.wrap{width:min(1160px,100% - 2.5rem);margin-inline:auto}
+.lede{font-size:1.15rem;max-width:58ch}
+section{padding:clamp(4rem,9vw,7rem) 0}
+:focus-visible{outline:3px solid var(--hoe);outline-offset:3px;border-radius:4px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.5rem;border-radius:999px;font:600 1rem var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn-son{background:var(--son);color:#fff}
+.btn-son:hover{background:#951f18}
+.btn-line{border-color:currentColor;background:transparent;color:inherit}
+.btn-line:hover{background:rgba(255,255,255,.08)}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(30,39,82,.96);color:var(--do);backdrop-filter:blur(6px)}
+.top .wrap{display:flex;align-items:center;gap:1.5rem;height:64px}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.brand b{font:800 1.25rem var(--serif);line-height:1}
+.brand small{display:block;font-size:.72rem;opacity:.75;margin-top:2px}
+.nav{display:flex;gap:1.3rem;margin-left:auto;font-size:.95rem}
+.nav a{text-decoration:none;opacity:.85}
+.nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.lang{display:flex;border:1.5px solid rgba(231,226,211,.5);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:inherit;font:600 .8rem var(--sans);padding:.35rem .7rem;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--do);color:var(--cham)}
+.menu-btn{display:none;margin-left:auto;background:none;border:0;color:inherit;font:600 .95rem var(--sans);cursor:pointer}
+@media (max-width:900px){
+  .menu-btn{display:block}
+  .nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--cham);padding:.5rem 1.25rem 1rem}
+  .nav.open{display:flex}
+  .nav a{padding:.7rem 0;border-bottom:1px solid rgba(231,226,211,.15)}
+  .lang{margin-left:0}
+}
+
+/* hero: hanging scrolls */
+.hero{background:var(--cham);color:var(--do);padding:2.5rem 0 4.5rem;overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 50% 40%,rgba(212,161,30,.16),transparent 55%);pointer-events:none}
+.scrolls{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(1rem,4vw,3.5rem);position:relative}
+.scroll{writing-mode:vertical-rl;font:800 clamp(3.4rem,8.5vw,7.4rem)/1 var(--serif);letter-spacing:.04em;white-space:nowrap}
+.scroll.l{justify-self:end;transform:translateY(-1.5rem)}
+.scroll.r{justify-self:start;color:var(--hoe);transform:translateY(1.5rem)}
+.arch{width:clamp(240px,30vw,380px);aspect-ratio:3/4.4;border-radius:999px 999px 14px 14px;overflow:hidden;border:6px solid var(--do);box-shadow:0 0 0 1px var(--hoe),0 30px 60px -20px rgba(0,0,0,.6);position:relative}
+.arch img{width:100%;height:100%;object-fit:cover}
+.seal{position:absolute;right:-8px;bottom:22px;background:var(--son);color:#fff;font:700 .95rem/1.15 var(--serif);padding:.55rem .6rem;border-radius:6px;transform:rotate(-6deg);writing-mode:vertical-rl;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.hero-copy{text-align:center;margin-top:2.6rem;position:relative}
+.hero-copy .slogan{font:500 italic clamp(1.4rem,2.6vw,1.9rem) var(--serif);color:var(--hoe);margin-bottom:.6rem}
+.hero-copy p{max-width:56ch;margin:0 auto 1.6rem;opacity:.9}
+.hero-cta{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+@media (prefers-reduced-motion:no-preference){
+  .scroll,.arch,.hero-copy{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  .arch{animation-delay:.1s}.scroll.r{animation-delay:.25s}.hero-copy{animation-delay:.4s}
+  @keyframes rise{from{opacity:0;translate:0 24px}}
+}
+@media (max-width:640px){
+  .scrolls{grid-template-columns:1fr;justify-items:center}
+  .scroll{writing-mode:horizontal-tb;transform:none!important;font-size:3rem}
+  .scroll.l{order:-2;justify-self:center}.scroll.r{order:-1;justify-self:center;margin-bottom:1rem}
+}
+
+/* why */
+.why .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{display:grid;grid-template-columns:6.5rem 1fr;gap:1.2rem;padding:1.3rem 0;border-top:1.5px solid rgba(27,25,21,.18)}
+.facts li:last-child{border-bottom:1.5px solid rgba(27,25,21,.18)}
+.facts strong{font:800 2.6rem/1 var(--serif);color:var(--son)}
+.source{font-size:.85rem;opacity:.7;margin-top:1rem}
+@media (max-width:820px){.why .wrap{grid-template-columns:1fr}}
+
+/* benefits */
+.benefits{background:var(--do-2)}
+.benefits h2{max-width:20ch;margin-bottom:2.8rem}
+.ben-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.ben svg{width:46px;height:46px;margin-bottom:1rem;color:var(--son)}
+.ben h3{font-size:1.3rem;margin-bottom:.5rem}
+.ben p{font-size:.98rem;margin:0}
+@media (max-width:900px){.ben-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.ben-grid{grid-template-columns:1fr}}
+
+/* collection */
+.collection{background:var(--cham);color:var(--do)}
+.collection .lede{opacity:.85;margin-top:1rem}
+.wardrobe{display:grid;grid-template-columns:260px 1fr;gap:clamp(1.5rem,4vw,3.5rem);margin-top:3rem}
+.tabs{display:flex;flex-direction:column;gap:.2rem}
+.tab{all:unset;cursor:pointer;padding:.85rem 1rem;border-left:3px solid rgba(231,226,211,.2);font:700 1.35rem var(--serif)}
+.tab span{display:block;font:400 .82rem var(--sans);opacity:.7}
+.tab[aria-selected=true]{border-color:var(--hoe);background:rgba(231,226,211,.07);color:var(--hoe)}
+.tab:focus-visible{outline:3px solid var(--hoe)}
+.robe{display:grid;grid-template-columns:minmax(0,.9fr) 1fr;gap:2rem;align-items:start}
+.robe[hidden]{display:none}
+.robe figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:3/4;background:#141a3a}
+.robe figure img{width:100%;height:100%;object-fit:cover}
+.robe h3{font-size:2.3rem;color:var(--do)}
+.robe .han{font:500 italic 1.15rem var(--serif);color:var(--hoe);margin:.3rem 0 1.2rem}
+.robe dl{display:grid;grid-template-columns:7.5rem 1fr;gap:.6rem 1rem;margin:1.4rem 0 0;font-size:.97rem}
+.robe dt{opacity:.65}
+.robe dd{margin:0}
+@media (max-width:860px){
+  .wardrobe{grid-template-columns:1fr}
+  .tabs{flex-direction:row;overflow-x:auto;gap:.4rem}
+  .tab{border-left:0;border-bottom:3px solid rgba(231,226,211,.2);white-space:nowrap;font-size:1.1rem}
+  .robe{grid-template-columns:1fr}
+}
+
+/* media */
+.media .head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:2.2rem}
+.media video{width:100%;border-radius:14px;background:#000;aspect-ratio:16/9}
+.strip{display:flex;gap:1rem;overflow-x:auto;padding:1.5rem 0 .5rem;scroll-snap-type:x mandatory}
+.strip img{height:300px;width:auto;border-radius:10px;scroll-snap-align:start;flex:none}
+
+/* steps */
+.steps{counter-reset:s;list-style:none;padding:0;margin:1.5rem 0 2rem}
+.steps li{counter-increment:s;padding-left:2.8rem;position:relative;margin-bottom:1rem}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-.1rem;width:2rem;height:2rem;border-radius:50%;background:var(--tre);color:#fff;font:700 1rem/2rem var(--serif);text-align:center}
+
+/* map */
+.map .wrap{display:grid;grid-template-columns:340px 1fr;gap:2rem}
+.places{list-style:none;margin:1.5rem 0 0;padding:0}
+.places button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;padding:.9rem 1rem;border-radius:10px;display:block}
+.places button b{font:700 1.15rem var(--serif);display:block}
+.places button small{font-size:.85rem;opacity:.75}
+.places button[aria-pressed=true]{background:var(--cham);color:var(--do)}
+.places button:hover:not([aria-pressed=true]){background:rgba(30,39,82,.07)}
+.map iframe{width:100%;height:100%;min-height:440px;border:0;border-radius:14px}
+@media (max-width:860px){.map .wrap{grid-template-columns:1fr}}
+
+/* pass */
+.pass{background:var(--tre);color:var(--do)}
+.pass .lede{opacity:.9;margin-top:1rem}
+.tickets{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2.8rem}
+.ticket{background:var(--do);color:var(--muc);border-radius:16px;display:grid;grid-template-columns:1fr 92px;position:relative;
+  -webkit-mask:radial-gradient(circle 14px at calc(100% - 92px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 14px at calc(100% - 92px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle 14px at calc(100% - 92px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 14px at calc(100% - 92px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.ticket .body{padding:1.8rem}
+.ticket h3{font-size:1.9rem}
+.ticket .who{font-size:.9rem;opacity:.7;margin:.2rem 0 1rem}
+.ticket ul{margin:0;padding-left:1.1rem}
+.ticket li{margin-bottom:.35rem}
+.ticket .stub{border-left:2px dashed rgba(27,25,21,.3);display:grid;place-items:center;background:var(--hoe);border-radius:0 16px 16px 0}
+.ticket .stub span{writing-mode:vertical-rl;font:800 1.5rem var(--serif);color:var(--cham)}
+.ticket.tourist .stub{background:var(--son)}
+.ticket.tourist .stub span{color:var(--do)}
+@media (max-width:760px){.tickets{grid-template-columns:1fr}}
+
+/* register */
+.register .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(2rem,5vw,4.5rem)}
+.event{margin-top:1.6rem;padding:1.3rem 1.4rem;border-left:4px solid var(--son);background:var(--do-2);border-radius:0 10px 10px 0}
+.event b{font:700 1.2rem var(--serif)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.2rem;background:var(--do-2);padding:clamp(1.4rem,3vw,2.2rem);border-radius:16px}
+.field{display:flex;flex-direction:column;gap:.35rem}
+.field.full{grid-column:1/-1}
+label,legend{font-weight:600;font-size:.92rem}
+input,select,textarea{font:inherit;font-size:1rem;padding:.7rem .85rem;border:1.5px solid rgba(27,25,21,.3);border-radius:8px;background:#fff;color:var(--muc)}
+input:focus,select:focus,textarea:focus{border-color:var(--cham);outline:2px solid var(--hoe);outline-offset:1px}
+fieldset{border:0;padding:0;margin:0;grid-column:1/-1}
+.checks{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.checks label{font-weight:500;display:flex;gap:.45rem;align-items:center;padding:.45rem .8rem;border:1.5px solid rgba(27,25,21,.25);border-radius:999px;cursor:pointer;background:#fff}
+.checks input{margin:0;accent-color:var(--son)}
+.consent{grid-column:1/-1;display:flex;gap:.6rem;font-size:.9rem;align-items:start}
+.consent input{margin-top:.3rem;accent-color:var(--son)}
+.form-msg{grid-column:1/-1;margin:0;font-weight:600}
+.form-msg.ok{color:var(--tre)}.form-msg.err{color:var(--son)}
+@media (max-width:860px){.register .wrap{grid-template-columns:1fr}}
+@media (max-width:520px){form{grid-template-columns:1fr}}
+
+/* reviews */
+.reviews{background:var(--do-2)}
+.quotes{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2.5rem;margin-top:2.8rem;align-items:start}
+.quotes blockquote{margin:0}
+.quotes blockquote p{font:500 1.2rem/1.5 var(--serif)}
+.quotes blockquote:first-child p{font-size:1.55rem}
+.quotes cite{font-style:normal;font-size:.9rem;display:flex;gap:.7rem;align-items:center}
+.quotes cite img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:top}
+.stars{color:var(--hoe);letter-spacing:2px;margin-bottom:.6rem}
+@media (max-width:860px){.quotes{grid-template-columns:1fr}}
+
+/* contact/footer */
+.contact{background:var(--cham);color:var(--do)}
+.contact .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem}
+.ways{list-style:none;padding:0;margin:1.8rem 0 0;display:grid;gap:1.1rem}
+.ways li{display:grid;grid-template-columns:2.4rem 1fr;gap:.8rem;align-items:start}
+.ways svg{width:26px;height:26px;color:var(--hoe);margin-top:.2rem}
+.ways small{display:block;opacity:.65;font-size:.82rem}
+.ways a{text-decoration:none}.ways a:hover{text-decoration:underline}
+.social{display:flex;gap:.7rem;margin-top:1.8rem;flex-wrap:wrap}
+.team{font-size:.92rem;border-top:1px solid rgba(231,226,211,.2);padding-top:1.4rem}
+.team table{width:100%;border-collapse:collapse}
+.team td{padding:.35rem 0;border-bottom:1px solid rgba(231,226,211,.1)}
+.team td:last-child{text-align:right;opacity:.7}
+.contact iframe{width:100%;height:240px;border:0;border-radius:12px;margin-top:1.4rem}
+footer{background:#161d40;color:rgba(231,226,211,.75);font-size:.88rem;padding:1.6rem 0}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media (max-width:860px){.contact .wrap{grid-template-columns:1fr}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* fitting room */
+.studio{background:var(--do-2)}
+.studio-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(1.5rem,4vw,3.5rem);margin-top:2.5rem;align-items:start}
+.stage{position:relative;aspect-ratio:4/5;background:var(--cham);border-radius:18px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage:active{cursor:grabbing}
+.stage::after{content:"";position:absolute;left:50%;bottom:3.5%;width:46%;height:5%;translate:-50% 50%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent)}
+.arch-bg{position:absolute;left:50%;bottom:4%;width:64%;height:84%;translate:-50% 0;border-radius:999px 999px 0 0;
+  background:radial-gradient(circle at 50% 30%,rgba(212,161,30,.22),transparent 60%),var(--cham-2);border:2px solid rgba(212,161,30,.45);border-bottom:0}
+.fig{position:absolute;left:50%;bottom:3.5%;height:90%;width:auto;max-width:none;translate:-50% 0;pointer-events:none;-webkit-user-drag:none;z-index:1}
+.sheen{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,transparent 40%,rgba(255,226,150,.55) 50%,transparent 60%);background-size:100% 260%}
+.stage-tag{position:absolute;left:1rem;top:1rem;z-index:3;margin:0;color:var(--do);font:600 .85rem var(--sans);background:rgba(10,14,36,.55);padding:.35rem .8rem;border-radius:999px}
+.drag-hint{position:absolute;right:1rem;top:1rem;z-index:3;margin:0;color:var(--do);font-size:.8rem;opacity:.7}
+.turn{display:flex;align-items:center;gap:.7rem;margin-top:1rem;flex-wrap:wrap}
+.turn input{flex:1;min-width:120px;accent-color:var(--son)}
+.turn .icon{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(27,25,21,.3);background:#fff;font:700 1.4rem/1 var(--serif);cursor:pointer;color:var(--muc)}
+.turn .btn-line{padding:.55rem 1rem;font-size:.9rem;color:var(--cham)}
+.turn .btn-line[aria-pressed=true]{background:var(--cham);color:var(--do);border-color:var(--cham)}
+.turn .btn-line:disabled{opacity:.4;cursor:not-allowed}
+.model-pick{display:inline-flex;background:#fff;border-radius:999px;padding:4px;border:1.5px solid rgba(27,25,21,.15)}
+.model-pick button{border:0;background:none;padding:.5rem 1.05rem;border-radius:999px;font:600 .92rem var(--sans);cursor:pointer;color:var(--muc)}
+.model-pick button[aria-checked=true]{background:var(--cham);color:var(--do)}
+.rack-group{margin-top:1.2rem}
+.rack-group h3{font-size:1.15rem;margin-bottom:.5rem}
+.swatches{display:flex;gap:.6rem;flex-wrap:wrap}
+.sw{width:74px;height:100px;border-radius:10px;border:2px solid rgba(27,25,21,.12);background:#fff;padding:0;cursor:pointer;overflow:hidden;position:relative}
+.sw img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transform:scale(1.55);transform-origin:50% 4%}
+.sw[aria-pressed=true]{border-color:var(--son);box-shadow:0 0 0 3px rgba(176,40,31,.22)}
+.sw.missing{width:auto;max-width:170px;padding:0 .9rem;border:2px dashed rgba(27,25,21,.35);background:transparent;font:600 .82rem/1.35 var(--sans);color:var(--muc);text-align:left}
+.picked{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.6rem;padding:1rem 1.2rem;background:#fff;border-radius:14px;flex-wrap:wrap}
+.picked small{display:block;font-size:.8rem;opacity:.65}
+.picked b{font:700 1.25rem var(--serif)}
+.picked .btn:disabled{opacity:.45;cursor:not-allowed}
+.fallback{margin-top:1rem;padding:1.1rem 1.2rem;border-left:4px solid var(--hoe);background:#fff;border-radius:0 12px 12px 0}
+.own{margin-top:3rem;display:grid;grid-template-columns:1fr auto;gap:1.5rem 2.5rem;align-items:center;padding:clamp(1.4rem,3vw,2rem) clamp(1.4rem,3vw,2.2rem);background:var(--cham);color:var(--do);border-radius:18px}
+.own .steps{margin:1rem 0 0}
+@media (max-width:860px){.studio-grid,.own{grid-template-columns:1fr}}
+
+/* motion */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--hoe);transform-origin:0 50%;transform:scaleX(0);z-index:30}
+.top{transition:box-shadow .3s}
+.top.scrolled{box-shadow:0 6px 20px rgba(0,0,0,.28)}
+@media (prefers-reduced-motion:no-preference){
+  .rv{opacity:0;translate:0 28px;transition:opacity .8s cubic-bezier(.2,.7,.2,1),translate .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 90ms)}
+  .rv.in{opacity:1;translate:0 0}
+  .seal{animation:stamp .55s 1s cubic-bezier(.3,1.5,.5,1) both}
+  @keyframes stamp{from{opacity:0;scale:2.4;rotate:-30deg}}
+  .arch img{animation:breathe 16s ease-in-out infinite alternate}
+  @keyframes breathe{to{scale:1.08}}
+  .robe:not([hidden]) figure img{animation:unveil .9s cubic-bezier(.2,.7,.2,1)}
+  @keyframes unveil{from{clip-path:inset(0 0 100% 0);scale:1.1}}
+  .robe:not([hidden])>div{animation:fadeup .6s .15s both}
+  @keyframes fadeup{from{opacity:0;translate:0 16px}}
+  .fig.dress{animation:dress .9s cubic-bezier(.3,.7,.2,1) both}
+  @keyframes dress{from{clip-path:inset(0 0 100% 0);filter:brightness(1.5)}}
+  .fig.leave{animation:leave .5s .35s both}
+  @keyframes leave{to{opacity:0}}
+  .sheen.run{animation:sheen .9s ease-out}
+  @keyframes sheen{0%{opacity:1;background-position:0 100%}100%{opacity:1;background-position:0 0}}
+  .btn{transition:transform .2s,background-color .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .sw{transition:transform .2s,border-color .2s}
+  .sw:hover{transform:translateY(-3px)}
+  .ticket{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .ticket:hover{transform:translateY(-6px) rotate(-.8deg)}
+  .ticket.tourist:hover{transform:translateY(-6px) rotate(.8deg)}
+  .strip img{transition:transform .4s}
+  .strip img:hover{transform:scale(1.03)}
+  .tab{transition:background-color .25s,color .25s,border-color .25s}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Nét Áo Rồng Tiên – trang chủ">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="11" fill="#B0281F"/><path d="M19 13 L32 34 L45 13" stroke="#E7E2D3" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 34 V53" stroke="#E7E2D3" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="42" r="2.6" fill="#D4A11E"/></svg>
+      <span><b>Nét Áo Rồng Tiên</b><small data-en="Wear the past, tell it today">Khoác áo xưa, kể chuyện nay</small></span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav" data-en="Menu">Danh mục</button>
+    <nav class="nav" id="nav" aria-label="Điều hướng chính">
+      <a href="#co-phuc" data-en="Garments">Cổ phục</a>
+      <a href="#thu-do" data-en="Try on">Thử đồ</a>
+      <a href="#ban-do" data-en="Map">Bản đồ</a>
+      <a href="#uu-dai" data-en="Pass">Ưu đãi</a>
+      <a href="#dang-ky" data-en="Sign up">Đăng ký</a>
+      <a href="#lien-he" data-en="Contact">Liên hệ</a>
+      <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+        <button type="button" data-lang="vi" aria-pressed="true">VI</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <h1 id="hero-title" class="sr">Nét Áo Rồng Tiên – Khám phá và trải nghiệm cổ phục Việt</h1>
+    <div class="scrolls" aria-hidden="true">
+      <div class="scroll l">Nét Áo</div>
+      <div class="arch">
+        <img src="img/gl1.webp" alt="" fetchpriority="high">
+        <span class="seal">Giao Lĩnh</span>
+      </div>
+      <div class="scroll r">Rồng Tiên</div>
+    </div>
+    <div class="hero-copy">
+      <p class="slogan" data-en="Wear the past, tell it today">Khoác áo xưa, kể chuyện nay</p>
+      <p data-en="One place to learn the names and stories of Vietnamese historical garments, try them on with AI, find rental shops and photo spots, and get Student &amp; Tourist Pass discounts.">Một nơi để hiểu tên gọi, nguồn gốc của từng bộ cổ phục Việt, thử đồ bằng AI, tìm tiệm thuê và điểm chụp ảnh, nhận ưu đãi Student &amp; Tourist Pass.</p>
+      <div class="hero-cta">
+        <a class="btn btn-son" href="#dang-ky" data-en="Sign up to try one on">Đăng ký trải nghiệm</a>
+        <a class="btn btn-line" href="#co-phuc" data-en="Explore the garments">Khám phá cổ phục</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <div>
+      <h2 id="why-title" data-en="Young people care. Few have worn one.">Người trẻ quan tâm, nhưng ít ai được mặc thử</h2>
+      <p class="lede" style="margin-top:1.2rem" data-en="Information about historical garments is scattered, reliable rental shops are hard to find, and prices are unclear. Nét Áo Rồng Tiên brings the knowledge, the try-on and the shops into one place.">Thông tin về cổ phục nằm rải rác, tiệm thuê uy tín khó tìm, chi phí chưa rõ ràng. Nét Áo Rồng Tiên gom kiến thức, thử đồ và địa chỉ trải nghiệm về một chỗ.</p>
+    </div>
+    <div>
+      <ul class="facts">
+        <li><strong>75%</strong><span data-en="of respondents are interested or very interested in Vietnamese historical garments (90/120).">người tham gia khảo sát quan tâm hoặc rất quan tâm đến Việt cổ phục (90/120 người).</span></li>
+        <li><strong>55,8%</strong><span data-en="have never worn one but would like to (67/120).">chưa từng mặc cổ phục nhưng muốn được trải nghiệm (67/120 người).</span></li>
+        <li><strong>73,9%</strong><span data-en="find searching for reliable information only average or harder (88/119).">thấy việc tìm thông tin đáng tin cậy chỉ ở mức bình thường hoặc khó hơn (88/119 người).</span></li>
+      </ul>
+      <p class="source" data-en="Source: Group 117 online survey of ULIS students, October 2026.">Nguồn: khảo sát trực tuyến của Nhóm 117 với sinh viên ULIS, tháng 10/2026.</p>
+    </div>
+  </div>
+</section>
+
+<section class="benefits" aria-labelledby="ben-title">
+  <div class="wrap">
+    <h2 id="ben-title" data-en="What you get from Nét Áo Rồng Tiên">Bạn nhận được gì từ Nét Áo Rồng Tiên</h2>
+    <div class="ben-grid">
+      <div class="ben">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M8 10h14a4 4 0 0 1 4 4v26a3 3 0 0 0-3-3H8zM40 10H28a4 4 0 0 0-4 4"/><path d="M40 10v27H27a3 3 0 0 0-3 3"/></svg>
+        <h3 data-en="Verified knowledge">Kiến thức đã kiểm chứng</h3>
+        <p data-en="Name, period, cut and meaning of each garment, in Vietnamese and English.">Tên gọi, triều đại, kiểu dáng và ý nghĩa của từng loại áo, bằng tiếng Việt và tiếng Anh.</p>
+      </div>
+      <div class="ben">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 6l8 12 8-12M24 18v24"/><path d="M16 6L6 14l4 8 6-3M32 6l10 8-4 8-6-3"/><path d="M38 30l1.5 3.5L43 35l-3.5 1.5L38 40l-1.5-3.5L33 35l3.5-1.5z"/></svg>
+        <h3 data-en="AI try-on before you rent">Thử đồ AI trước khi thuê</h3>
+        <p data-en="Upload one photo and see yourself in a Giao Lĩnh or Ngũ Thân robe.">Tải một tấm ảnh, xem mình mặc áo Giao Lĩnh hay Ngũ Thân trông thế nào.</p>
+      </div>
+      <div class="ben">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 43s13-12.5 13-23a13 13 0 0 0-26 0c0 10.5 13 23 13 23z"/><circle cx="24" cy="20" r="5"/></svg>
+        <h3 data-en="Shops and photo spots">Tiệm thuê và điểm chụp</h3>
+        <p data-en="A map of rental shops, photo locations and heritage sites.">Bản đồ tiệm cho thuê cổ phục, địa điểm chụp ảnh và di tích văn hoá.</p>
+      </div>
+      <div class="ben">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14h36v7a3 3 0 0 0 0 6v7H6v-7a3 3 0 0 0 0-6z"/><path d="M30 14v20" stroke-dasharray="3 3"/></svg>
+        <h3 data-en="Student &amp; Tourist Pass">Student &amp; Tourist Pass</h3>
+        <p data-en="Discounts on rental and photo shoots for students and visitors.">Voucher giảm giá thuê đồ, chụp ảnh dành cho học sinh, sinh viên và du khách.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="collection" id="co-phuc" aria-labelledby="col-title">
+  <div class="wrap">
+    <h2 id="col-title" data-en="Five garments to start with">Năm dáng áo để bắt đầu</h2>
+    <p class="lede" data-en="Each robe belongs to a period and a social role. Pick one to see how to recognise it.">Mỗi dáng áo gắn với một thời kỳ và một vai trò trong xã hội. Chọn một áo để xem cách nhận biết.</p>
+    <div class="wardrobe">
+      <div class="tabs" role="tablist" aria-label="Các loại cổ phục">
+        <button class="tab" role="tab" id="t-gl" aria-controls="p-gl" aria-selected="true">Áo Giao Lĩnh<span data-en="Crossed collar">Cổ chéo</span></button>
+        <button class="tab" role="tab" id="t-dk" aria-controls="p-dk" aria-selected="false" tabindex="-1">Áo Đối Khâm<span data-en="Parallel front panels">Hai vạt song song</span></button>
+        <button class="tab" role="tab" id="t-vl" aria-controls="p-vl" aria-selected="false" tabindex="-1">Áo Viên Lĩnh<span data-en="Round collar">Cổ tròn</span></button>
+        <button class="tab" role="tab" id="t-nt" aria-controls="p-nt" aria-selected="false" tabindex="-1">Áo Ngũ Thân<span data-en="Five panels">Năm thân áo</span></button>
+        <button class="tab" role="tab" id="t-at" aria-controls="p-at" aria-selected="false" tabindex="-1">Áo Tấc<span data-en="Wide-sleeved ceremonial robe">Lễ phục tay rộng</span></button>
+      </div>
+
+      <article class="robe" role="tabpanel" id="p-gl" aria-labelledby="t-gl">
+        <figure><img src="img/gl2.webp" alt="Người mẫu mặc áo Giao Lĩnh hồng, cầm ô đỏ bên suối" loading="lazy"></figure>
+        <div>
+          <h3>Áo Giao Lĩnh</h3>
+          <p class="han">交領 · <span data-en="the crossed-collar robe">áo cổ chéo</span></p>
+          <p data-en="Two collar flaps cross over the chest, the left panel over the right, tied at the side. One of the oldest Vietnamese garments, worn by commoners and nobles alike.">Hai vạt cổ bắt chéo trước ngực, vạt trái đè lên vạt phải, buộc dây bên hông. Là một trong những dáng áo lâu đời nhất của người Việt, được cả thường dân lẫn quý tộc mặc.</p>
+          <dl>
+            <dt data-en="Period">Thời kỳ</dt><dd data-en="Lý, Trần to Lê dynasties">Lý, Trần đến Lê</dd>
+            <dt data-en="How to spot it">Nhận biết</dt><dd data-en="Y-shaped crossed collar, side ties">Cổ chéo hình chữ Y, buộc dây bên hông</dd>
+            <dt data-en="Worn with">Mặc cùng</dt><dd data-en="Pleated skirt or trousers">Váy xếp ly hoặc quần</dd>
+          </dl>
+          <button type="button" class="btn btn-son try-this" data-type="gl" style="margin-top:1.6rem" data-en="Try this on">Mặc thử áo này</button>
+        </div>
+      </article>
+
+      <article class="robe" role="tabpanel" id="p-dk" aria-labelledby="t-dk" hidden>
+        <figure><img src="img/dk3.webp" alt="Người mẫu mặc áo Đối Khâm đỏ thêu hoa" loading="lazy"></figure>
+        <div>
+          <h3>Áo Đối Khâm</h3>
+          <p class="han">對襟 · <span data-en="the parallel-front robe">áo hai vạt song song</span></p>
+          <p data-en="The two front panels hang straight down side by side and are left open, worn as an outer layer over a Giao Lĩnh robe or a yếm. Popular with women of the Revival Lê period.">Hai vạt trước buông thẳng song song, không cài, khoác ngoài áo Giao Lĩnh hoặc yếm. Phổ biến với nữ giới thời Lê trung hưng.</p>
+          <dl>
+            <dt data-en="Period">Thời kỳ</dt><dd data-en="Revival Lê (17th–18th c.)">Lê trung hưng (thế kỷ 17–18)</dd>
+            <dt data-en="How to spot it">Nhận biết</dt><dd data-en="Open front, collar band runs straight down">Mở vạt trước, nẹp cổ chạy thẳng xuống</dd>
+            <dt data-en="Worn with">Mặc cùng</dt><dd data-en="Inner robe and long skirt">Áo trong và váy dài</dd>
+          </dl>
+          <button type="button" class="btn btn-son try-this" data-type="dk" style="margin-top:1.6rem" data-en="Try this on">Mặc thử áo này</button>
+        </div>
+      </article>
+
+      <article class="robe" role="tabpanel" id="p-vl" aria-labelledby="t-vl" hidden>
+        <figure><img src="img/vl1.webp" alt="Đôi nam nữ mặc áo Viên Lĩnh xanh chàm và đỏ" loading="lazy"></figure>
+        <div>
+          <h3>Áo Viên Lĩnh</h3>
+          <p class="han">圓領 · <span data-en="the round-collar robe">áo cổ tròn</span></p>
+          <p data-en="A round, close-fitting collar fastened at the shoulder. Used as court and ceremonial dress for officials, often with an embroidered rank badge on the chest.">Cổ tròn ôm sát, cài khuy ở vai. Là quan phục và lễ phục của quan lại, thường thêu bổ tử trước ngực để phân biệt phẩm hàm.</p>
+          <dl>
+            <dt data-en="Period">Thời kỳ</dt><dd data-en="Lê to Nguyễn dynasties">Lê đến Nguyễn</dd>
+            <dt data-en="How to spot it">Nhận biết</dt><dd data-en="Round collar, side opening, wide sleeves">Cổ tròn, mở vạt bên, tay rộng</dd>
+            <dt data-en="Worn with">Mặc cùng</dt><dd data-en="Belt, hat, inner robe">Đai, mũ, áo lót trong</dd>
+          </dl>
+          <button type="button" class="btn btn-son try-this" data-type="vl" style="margin-top:1.6rem" data-en="Try this on">Mặc thử áo này</button>
+        </div>
+      </article>
+
+      <article class="robe" role="tabpanel" id="p-nt" aria-labelledby="t-nt" hidden>
+        <figure><img src="img/nt2.webp" alt="Người mẫu mặc áo Ngũ Thân xanh chàm, đội nón" loading="lazy"></figure>
+        <div>
+          <h3>Áo Ngũ Thân</h3>
+          <p class="han"><span data-en="the five-panel robe">áo năm thân</span></p>
+          <p data-en="Four main panels plus a small inner flap make five, said to stand for the five virtues. It took shape under Lord Nguyễn Phúc Khoát in the 18th century and is the ancestor of the modern áo dài.">Bốn thân chính và một vạt con tạo thành năm thân, tượng trưng cho ngũ thường. Định hình từ thời chúa Nguyễn Phúc Khoát (thế kỷ 18), là tiền thân của áo dài ngày nay.</p>
+          <dl>
+            <dt data-en="Period">Thời kỳ</dt><dd data-en="Nguyễn lords and Nguyễn dynasty">Chúa Nguyễn, triều Nguyễn</dd>
+            <dt data-en="How to spot it">Nhận biết</dt><dd data-en="Standing collar, 5 buttons, fairly narrow sleeves">Cổ đứng, cài 5 khuy, tay tương đối hẹp</dd>
+            <dt data-en="Worn with">Mặc cùng</dt><dd data-en="Wide trousers, khăn vấn headwrap or nón">Quần ống rộng, khăn vấn hoặc nón</dd>
+          </dl>
+          <button type="button" class="btn btn-son try-this" data-type="nt" style="margin-top:1.6rem" data-en="Try this on">Mặc thử áo này</button>
+        </div>
+      </article>
+
+      <article class="robe" role="tabpanel" id="p-at" aria-labelledby="t-at" hidden>
+        <figure><img src="img/at2_front.webp" alt="Áo Tấc hồng tay thụng thêu sen, mặc cùng quần trắng" loading="lazy" style="object-position:top"></figure>
+        <div>
+          <h3>Áo Tấc</h3>
+          <p class="han"><span data-en="the wide-sleeved robe">áo tay thụng</span></p>
+          <p data-en="A long five-panel robe with very wide sleeves, worn for ceremonies, Tết and ancestor worship. The sleeves are what set it apart from the everyday Ngũ Thân.">Áo năm thân dáng dài, tay rộng thụng, mặc trong lễ lớn, ngày Tết và khi cúng tế. Ống tay rộng là điểm phân biệt với áo Ngũ Thân mặc thường ngày.</p>
+          <dl>
+            <dt data-en="Period">Thời kỳ</dt><dd data-en="Nguyễn dynasty">Triều Nguyễn</dd>
+            <dt data-en="How to spot it">Nhận biết</dt><dd data-en="Wide sleeves, ankle-length, brocade fabric">Tay thụng, dài gần mắt cá, vải gấm</dd>
+            <dt data-en="Worn with">Mặc cùng</dt><dd data-en="Khăn vấn or khăn xếp headwear">Khăn vấn hoặc khăn xếp</dd>
+          </dl>
+          <button type="button" class="btn btn-son try-this" data-type="at" style="margin-top:1.6rem" data-en="Try this on">Mặc thử áo này</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="media" aria-labelledby="media-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="media-title" data-en="Seen through the lens">Cổ phục qua ống kính</h2>
+      <p style="max-width:44ch;margin:0" data-en="Photos and AI try-ons gathered by Group 117 for the five garments.">Ảnh chụp và ảnh thử đồ AI do Nhóm 117 tổng hợp cho năm dáng áo.</p>
+    </div>
+    <video controls preload="metadata" poster="img/poster.jpg">
+      <source src="intro.mp4" type="video/mp4">
+    </video>
+    <div class="strip" tabindex="0" aria-label="Thư viện ảnh cổ phục, cuộn ngang">
+      <img src="img/dk1.webp" alt="Áo Đối Khâm xanh ngọc phối váy tím" loading="lazy">
+      <img src="img/gl3.webp" alt="Áo Giao Lĩnh trắng ngà phối váy xanh lá" loading="lazy">
+      <img src="img/nt1.webp" alt="Áo Ngũ Thân xanh nhạt trước cổng đình" loading="lazy">
+      <img src="img/vl5.webp" alt="Áo Viên Lĩnh xanh ngọc với nón lá" loading="lazy">
+      <img src="img/dk5.webp" alt="Áo Đối Khâm xanh chàm cho nam" loading="lazy">
+      <img src="img/gl1.webp" alt="Áo Giao Lĩnh đỏ trong rừng tre" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="studio" id="thu-do" aria-labelledby="ai-title">
+  <div class="wrap">
+    <h2 id="ai-title" data-en="Fitting room">Phòng thử đồ</h2>
+    <p class="lede" style="margin-top:1rem" data-en="Pick a garment, press Try it on, then drag the model to turn around. Every look here comes from the group's AI try-on photo set.">Chọn một bộ áo, bấm Mặc thử, rồi kéo người mẫu để xoay xem các góc. Mọi bộ ở đây lấy từ bộ ảnh thử đồ AI của nhóm.</p>
+    <div class="studio-grid">
+      <div>
+        <div class="stage" id="stage" tabindex="0" aria-describedby="stage-tag">
+          <div class="arch-bg" aria-hidden="true"></div>
+          <img class="fig" id="fig-a" alt="">
+          <img class="fig" id="fig-b" alt="" hidden>
+          <div class="sheen" id="sheen" aria-hidden="true"></div>
+          <p class="stage-tag" id="stage-tag" aria-live="polite"></p>
+          <p class="drag-hint" aria-hidden="true" data-en="Drag to turn">Kéo để xoay</p>
+        </div>
+        <div class="turn">
+          <button type="button" class="icon" id="turn-l" aria-label="Xoay sang trái">‹</button>
+          <input type="range" id="angle" min="0" max="3" step="1" value="0" aria-label="Góc nhìn">
+          <button type="button" class="icon" id="turn-r" aria-label="Xoay sang phải">›</button>
+          <button type="button" class="btn btn-line" id="compare" aria-pressed="false" disabled data-en="Compare with original">So với ảnh gốc</button>
+        </div>
+      </div>
+      <div>
+        <div class="model-pick" role="radiogroup" aria-label="Người mẫu">
+          <button type="button" role="radio" aria-checked="true" data-model="nu" data-en="Female model">Người mẫu nữ</button>
+          <button type="button" role="radio" aria-checked="false" data-model="nam" data-en="Male model">Người mẫu nam</button>
+        </div>
+        <div id="rack"></div>
+        <div class="picked">
+          <span><small data-en="Selected">Đã chọn</small><b id="picked-name"></b></span>
+          <button type="button" class="btn btn-son" id="wear" disabled></button>
+        </div>
+        <div class="fallback" id="fallback" hidden>
+          <p id="fallback-text"></p>
+          <a class="btn btn-son" href="https://fashn.ai" target="_blank" rel="noopener" data-en="Try it with AI on Fashn.ai">Thử bằng AI trên Fashn.ai</a>
+        </div>
+      </div>
+    </div>
+    <div class="own">
+      <div>
+        <h3 data-en="Want to see it on yourself?">Muốn xem trên chính mình?</h3>
+        <ol class="steps">
+          <li data-en="Take a clear, full-length photo against a plain background.">Chụp một ảnh toàn thân rõ nét, nền đơn giản.</li>
+          <li data-en="Open Fashn.ai and upload your photo plus a garment image from this page.">Mở Fashn.ai, tải ảnh của bạn và ảnh áo trên trang này.</li>
+          <li data-en="Compare front, side and back views, then choose a robe to rent.">Xem kết quả góc trước, nghiêng, sau rồi chọn áo muốn thuê.</li>
+        </ol>
+      </div>
+      <a class="btn btn-son" href="https://fashn.ai" target="_blank" rel="noopener" data-en="Open Fashn.ai">Mở Fashn.ai</a>
+    </div>
+  </div>
+</section>
+
+<section class="map" id="ban-do" aria-labelledby="map-title">
+  <div class="wrap">
+    <div>
+      <h2 id="map-title" data-en="Where to wear it">Mặc ở đâu, thuê ở đâu</h2>
+      <ul class="places">
+        <li><button type="button" aria-pressed="true" data-q="cho thuê cổ phục Việt Hà Nội"><b data-en="Rental shops in Hanoi">Tiệm thuê cổ phục ở Hà Nội</b><small data-en="Compare locations and opening hours">So sánh vị trí, giờ mở cửa</small></button></li>
+        <li><button type="button" aria-pressed="false" data-q="Văn Miếu Quốc Tử Giám, Hà Nội"><b>Văn Miếu – Quốc Tử Giám</b><small data-en="58 Quốc Tử Giám, Đống Đa">58 Quốc Tử Giám, Đống Đa</small></button></li>
+        <li><button type="button" aria-pressed="false" data-q="Hoàng thành Thăng Long, Hà Nội"><b>Hoàng thành Thăng Long</b><small data-en="19C Hoàng Diệu, Ba Đình">19C Hoàng Diệu, Ba Đình</small></button></li>
+        <li><button type="button" aria-pressed="false" data-q="Đại Nội Huế"><b data-en="Imperial City, Huế">Đại Nội Huế</b><small data-en="Former Nguyễn capital">Cố đô triều Nguyễn</small></button></li>
+        <li><button type="button" aria-pressed="false" data-q="Trường Đại học Ngoại ngữ ĐHQGHN, 2 Phạm Văn Đồng"><b data-en="ULIS – festival venue">ULIS – nơi tổ chức ngày hội</b><small data-en="2 Phạm Văn Đồng, Cầu Giấy">2 Phạm Văn Đồng, Cầu Giấy</small></button></li>
+      </ul>
+    </div>
+    <iframe id="map-frame" title="Bản đồ trải nghiệm Việt cổ phục" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=cho%20thu%C3%AA%20c%E1%BB%95%20ph%E1%BB%A5c%20Vi%E1%BB%87t%20H%C3%A0%20N%E1%BB%99i&z=13&output=embed"></iframe>
+  </div>
+</section>
+
+<section class="pass" id="uu-dai" aria-labelledby="pass-title">
+  <div class="wrap">
+    <h2 id="pass-title">Student &amp; Tourist Pass</h2>
+    <p class="lede" data-en="Discount vouchers from our partner rental shops and photo studios. Sign up below and we will send your pass by email.">Voucher ưu đãi từ các tiệm thuê và studio đối tác. Đăng ký ở phần dưới, nhóm sẽ gửi pass qua email.</p>
+    <div class="tickets">
+      <div class="ticket">
+        <div class="body">
+          <h3>Student Pass</h3>
+          <p class="who" data-en="For school and university students with a valid student card">Cho học sinh, sinh viên có thẻ còn hạn</p>
+          <ul>
+            <li data-en="Discount on garment rental at partner shops">Giảm giá thuê trang phục tại tiệm đối tác</li>
+            <li data-en="Free AI try-on guidance">Hướng dẫn thử đồ AI miễn phí</li>
+            <li data-en="Priority slots at the festival">Ưu tiên lượt trải nghiệm tại ngày hội</li>
+          </ul>
+        </div>
+        <div class="stub"><span>Student</span></div>
+      </div>
+      <div class="ticket tourist">
+        <div class="body">
+          <h3>Tourist Pass</h3>
+          <p class="who" data-en="For domestic and international visitors">Cho du khách trong nước và quốc tế</p>
+          <ul>
+            <li data-en="Rental + photo-spot combo price">Giá combo thuê đồ và chụp ảnh tại di tích</li>
+            <li data-en="English guide to each garment's history">Thông tin lịch sử từng áo bằng tiếng Anh</li>
+            <li data-en="Map of shops near heritage sites">Bản đồ tiệm thuê gần điểm tham quan</li>
+          </ul>
+        </div>
+        <div class="stub"><span>Tourist</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="register" id="dang-ky" aria-labelledby="reg-title">
+  <div class="wrap">
+    <div>
+      <h2 id="reg-title" data-en="Sign up for an activity">Đăng ký tham gia hoạt động</h2>
+      <p class="lede" style="margin-top:1rem" data-en="Choose one or more activities. The team will confirm by email or phone within 2 days.">Chọn một hoặc nhiều hoạt động. Nhóm sẽ xác nhận qua email hoặc điện thoại trong vòng 2 ngày.</p>
+      <div class="event">
+        <b data-en="Vietnamese Historical Dress Festival">Ngày hội trải nghiệm Việt cổ phục</b>
+        <p style="margin:.4rem 0 0" data-en="Try on garments, take photos, learn the history and play minigames. ULIS, 2 Phạm Văn Đồng, Cầu Giấy, Hà Nội.">Mặc thử cổ phục, chụp ảnh, nghe giới thiệu lịch sử và chơi minigame. Tại ULIS, 2 Phạm Văn Đồng, Cầu Giấy, Hà Nội.</p>
+      </div>
+    </div>
+
+    <form id="reg-form" novalidate>
+      <div class="field"><label for="f-name" data-en="Full name">Họ và tên</label><input id="f-name" name="name" required autocomplete="name"></div>
+      <div class="field"><label for="f-phone" data-en="Phone">Số điện thoại</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel" pattern="[0-9+ .]{9,15}"></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="f-who" data-en="You are">Bạn là</label>
+        <select id="f-who" name="who" required>
+          <option value="" data-en="Choose one">Chọn một</option>
+          <option value="sinh-vien" data-en="University student">Sinh viên</option>
+          <option value="hoc-sinh" data-en="School student">Học sinh</option>
+          <option value="du-khach" data-en="Visitor / tourist">Du khách</option>
+          <option value="khac" data-en="Other">Khác</option>
+        </select>
+      </div>
+      <fieldset>
+        <legend data-en="Activities">Hoạt động muốn tham gia</legend>
+        <div class="checks">
+          <label><input type="checkbox" name="act" value="ngay-hoi"><span data-en="Festival">Ngày hội trải nghiệm</span></label>
+          <label><input type="checkbox" name="act" value="student-pass"><span>Student Pass</span></label>
+          <label><input type="checkbox" name="act" value="tourist-pass"><span>Tourist Pass</span></label>
+          <label><input type="checkbox" name="act" value="thu-do-ai"><span data-en="AI try-on guidance">Hướng dẫn thử đồ AI</span></label>
+          <label><input type="checkbox" name="act" value="minigame"><span>Minigame</span></label>
+        </div>
+      </fieldset>
+      <div class="field full"><label for="f-robe" data-en="Garment you'd like to try">Dáng áo muốn mặc thử</label>
+        <select id="f-robe" name="robe">
+          <option value="" data-en="Not sure yet">Chưa chắc</option>
+          <option>Áo Giao Lĩnh</option><option>Áo Đối Khâm</option><option>Áo Viên Lĩnh</option><option>Áo Ngũ Thân</option><option>Áo Tấc</option>
+        </select>
+      </div>
+      <div class="field full"><label for="f-note" data-en="Note (optional)">Ghi chú (không bắt buộc)</label><textarea id="f-note" name="note" rows="3"></textarea></div>
+      <label class="consent"><input type="checkbox" name="consent" required><span data-en="I agree to be contacted by Group 117 about this sign-up.">Tôi đồng ý để Nhóm 117 liên hệ về đăng ký này.</span></label>
+      <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+      <button class="btn btn-son" type="submit" data-en="Send sign-up">Gửi đăng ký</button>
+    </form>
+  </div>
+</section>
+
+<section class="reviews" aria-labelledby="rev-title">
+  <div class="wrap">
+    <h2 id="rev-title" data-en="What people said after trying">Người đã mặc thử nói gì</h2>
+    <!-- Thay bằng phản hồi thật thu được từ ngày hội / khảo sát trước khi công bố -->
+    <div class="quotes">
+      <blockquote>
+        <div class="stars" aria-label="5 trên 5 sao">★★★★★</div>
+        <p data-en="I had always called everything 'áo dài'. After reading the Giao Lĩnh page I could finally tell my friends what I was wearing in the photos.">Trước giờ mình gọi bộ nào cũng là "áo dài". Đọc xong phần áo Giao Lĩnh mình mới giải thích được cho bạn bè mình đang mặc gì trong ảnh.</p>
+        <cite><img src="img/gl2.webp" alt="" loading="lazy"><span><b>Minh Anh</b><br><span data-en="ULIS student, Korean Studies">Sinh viên ULIS, khoa NN&amp;VH Hàn Quốc</span></span></cite>
+      </blockquote>
+      <blockquote>
+        <div class="stars" aria-label="5 trên 5 sao">★★★★★</div>
+        <p data-en="The AI try-on saved me a trip: I knew the indigo Viên Lĩnh suited me before going to the shop.">Thử đồ AI giúp mình đỡ một chuyến: biết trước áo Viên Lĩnh chàm hợp mình rồi mới ra tiệm.</p>
+        <cite><img src="img/dk5.webp" alt="" loading="lazy"><span><b>Đức Huy</b><br><span data-en="Student, Hanoi">Sinh viên, Hà Nội</span></span></cite>
+      </blockquote>
+      <blockquote>
+        <div class="stars" aria-label="4 trên 5 sao">★★★★☆</div>
+        <p data-en="The English explanations made the Temple of Literature photo shoot much more meaningful for me.">Phần giải thích tiếng Anh giúp buổi chụp ảnh ở Văn Miếu của tôi ý nghĩa hơn nhiều.</p>
+        <cite><img src="img/vl5.webp" alt="" loading="lazy"><span><b>Emma L.</b><br><span data-en="Visitor from Australia">Du khách đến từ Úc</span></span></cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="lien-he" aria-labelledby="ct-title">
+  <div class="wrap">
+    <div>
+      <h2 id="ct-title" data-en="Get in touch">Liên hệ với nhóm</h2>
+      <ul class="ways">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><small data-en="Phone (team lead Phạm Thị Thùy Tiên)">Điện thoại (trưởng nhóm Phạm Thị Thùy Tiên)</small><a href="tel:0828560398">0828.560.398</a></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><small>Email</small><a href="mailto:thuytienhp2k6@gmail.com">thuytienhp2k6@gmail.com</a></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span><small data-en="Address">Địa chỉ</small><span data-en="University of Languages and International Studies – VNU, 2 Phạm Văn Đồng, Cầu Giấy, Hanoi">Trường Đại học Ngoại ngữ – ĐHQGHN, Số 2 Phạm Văn Đồng, Cầu Giấy, Hà Nội</span></span></li>
+      </ul>
+      <!-- TODO: thay # bằng link Fanpage/TikTok/Instagram thật của dự án -->
+      <div class="social">
+        <a class="btn btn-line" href="#" data-en="Facebook page">Fanpage Facebook</a>
+        <a class="btn btn-line" href="#">TikTok</a>
+        <a class="btn btn-line" href="#">Instagram</a>
+      </div>
+      <iframe title="Bản đồ Trường Đại học Ngoại ngữ – ĐHQGHN" loading="lazy" src="https://maps.google.com/maps?q=Tr%C6%B0%E1%BB%9Dng%20%C4%90%E1%BA%A1i%20h%E1%BB%8Dc%20Ngo%E1%BA%A1i%20ng%E1%BB%AF%20%C4%90HQGHN&z=16&output=embed"></iframe>
+    </div>
+    <div class="team">
+      <h3 style="margin-bottom:1rem" data-en="Group 117 – ICT course FLF1007">Nhóm 117 – học phần CNTT&amp;TT FLF1007</h3>
+      <table>
+        <tr><td>Phạm Thị Thùy Tiên</td><td data-en="Team lead · Korean">Trưởng nhóm · NN&amp;VH Hàn Quốc</td></tr>
+        <tr><td>Vũ Thị Anh Thư</td><td data-en="Korean">NN&amp;VH Hàn Quốc</td></tr>
+        <tr><td>Vũ Thị Anh Thư</td><td data-en="English">NN&amp;VH Anh</td></tr>
+        <tr><td>Nguyễn Thị Thân Thương</td><td data-en="Japanese">NN&amp;VH Nhật Bản</td></tr>
+        <tr><td>Phan Ngọc Đan Thy</td><td data-en="Chinese">NN&amp;VH Trung Quốc</td></tr>
+        <tr><td>Đỗ Thủy Tiên</td><td data-en="Korean">NN&amp;VH Hàn Quốc</td></tr>
+        <tr><td>Nguyễn Võ Hà Tiên</td><td data-en="English">NN&amp;VH Anh</td></tr>
+      </table>
+      <p style="margin-top:1.4rem" data-en="In partnership with: ULIS – VNU, CLB Vietnamese ULIS. Sponsor: BIDV Hanoi.">Đơn vị phối hợp: Trường ĐH Ngoại ngữ – ĐHQGHN, CLB Vietnamese ULIS. Nhà tài trợ: BIDV Hà Nội.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Nét Áo Rồng Tiên – Nhóm 117, ULIS</span>
+    <span data-en="Photos: Group 117 and AI try-on results">Ảnh: Nhóm 117 và kết quả thử đồ AI</span>
+  </div>
+</footer>
+
+<script>
+// mobile menu
+const menuBtn=document.querySelector('.menu-btn'),nav=document.getElementById('nav');
+menuBtn.onclick=()=>{const o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)};
+nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded',false)}});
+
+// tabs (arrow keys per WAI-ARIA tabs pattern)
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+tabs.forEach((t,i)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();const n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus()}}});
+
+// map
+const frame=document.getElementById('map-frame'),placeBtns=[...document.querySelectorAll('.places button')];
+placeBtns.forEach(b=>b.onclick=()=>{placeBtns.forEach(x=>x.setAttribute('aria-pressed',x===b));frame.src='https://maps.google.com/maps?q='+encodeURIComponent(b.dataset.q)+'&z=14&output=embed'});
+
+// language toggle: originals kept in data-vi
+const MSG={vi:{ok:'Đã gửi đăng ký. Nhóm sẽ liên hệ bạn trong vòng 2 ngày.',err:'Chưa gửi được: hãy điền đủ các ô bắt buộc, chọn ít nhất một hoạt động và tích ô đồng ý.'},
+  en:{ok:'Sign-up sent. The team will contact you within 2 days.',err:'Not sent: fill in all required fields, choose at least one activity and tick the consent box.'}};
+let lang='vi';
+function setLang(l){lang=l;document.documentElement.lang=l;
+  document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.vi===undefined)el.dataset.vi=el.innerHTML;el.innerHTML=l==='en'?el.dataset.en:el.dataset.vi});
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+  const m=document.getElementById('form-msg');if(m.dataset.k)m.textContent=MSG[l][m.dataset.k];
+  try{localStorage.setItem('nart-lang',l)}catch{}
+  window.studioRender&&studioRender()}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+try{if(localStorage.getItem('nart-lang')==='en')setLang('en')}catch{}
+
+// form
+const form=document.getElementById('reg-form'),msg=document.getElementById('form-msg');
+form.onsubmit=e=>{e.preventDefault();
+  const acts=[...form.querySelectorAll('[name=act]:checked')].map(x=>x.value);
+  if(!form.checkValidity()||!acts.length){msg.className='form-msg err';msg.dataset.k='err';msg.textContent=MSG[lang].err;
+    (form.querySelector(':invalid')||form.querySelector('[name=act]')).focus();return}
+  const data=Object.fromEntries(new FormData(form));data.act=acts;data.time=new Date().toISOString();
+  // shortcut: lưu tạm trong trình duyệt; khi có Google Form/Sheet thì gửi data tới đó thay vì localStorage
+  try{const all=JSON.parse(localStorage.getItem('nart-signups')||'[]');all.push(data);localStorage.setItem('nart-signups',JSON.stringify(all))}catch{}
+  msg.className='form-msg ok';msg.dataset.k='ok';msg.textContent=MSG[lang].ok;form.reset()};
+
+// ---- fitting room ----
+// Looks cut from the Drive AI try-on sheets (tryon/<id>_<angle>.webp, 4 angles each).
+const TYPES={gl:['Áo Giao Lĩnh','Giao Lĩnh robe'],dk:['Áo Đối Khâm','Đối Khâm robe'],vl:['Áo Viên Lĩnh','Viên Lĩnh robe'],nt:['Áo Ngũ Thân','Ngũ Thân robe'],at:['Áo Tấc','Áo Tấc robe']};
+const LOOKS=[
+  {id:'gl4',t:'gl',m:'nu',vi:'Giao Lĩnh hồng',en:'Pink Giao Lĩnh'},
+  {id:'gl5',t:'gl',m:'nu',vi:'Giao Lĩnh trắng ngà',en:'Ivory Giao Lĩnh'},
+  {id:'gl6',t:'gl',m:'nu',vi:'Giao Lĩnh đỏ',en:'Red Giao Lĩnh'},
+  {id:'dk2',t:'dk',m:'nu',vi:'Đối Khâm xanh ngọc',en:'Turquoise Đối Khâm'},
+  {id:'dk4',t:'dk',m:'nu',vi:'Đối Khâm đỏ',en:'Red Đối Khâm'},
+  {id:'dk6',t:'dk',m:'nam',vi:'Đối Khâm xanh chàm',en:'Indigo Đối Khâm'},
+  {id:'vl2',t:'vl',m:'nam',vi:'Viên Lĩnh chàm',en:'Indigo Viên Lĩnh'},
+  {id:'vl3',t:'vl',m:'nu',vi:'Viên Lĩnh đỏ',en:'Red Viên Lĩnh'},
+  {id:'vl4',t:'vl',m:'nu',vi:'Viên Lĩnh xanh bạc hà',en:'Mint Viên Lĩnh'},
+  {id:'nt4',t:'nt',m:'nu',vi:'Ngũ Thân xanh lam nhạt',en:'Pale blue Ngũ Thân'},
+  {id:'nt5',t:'nt',m:'nu',vi:'Ngũ Thân chàm, nón lá',en:'Indigo Ngũ Thân with nón lá'},
+  {id:'nt6',t:'nt',m:'nu',vi:'Ngũ Thân lục, khăn vấn đỏ',en:'Green Ngũ Thân, red headwrap'},
+  {id:'at1',t:'at',m:'nu',vi:'Áo Tấc xanh rêu',en:'Moss green Áo Tấc'},
+  {id:'at2',t:'at',m:'nu',vi:'Áo Tấc hồng sen',en:'Lotus pink Áo Tấc'},
+  {id:'at3',t:'at',m:'nu',vi:'Áo Tấc xanh nhạt',en:'Pale blue Áo Tấc'}];
+const L=(vi,en)=>lang==='en'?en:vi;
+const st={model:'nu',sel:null,worn:null,angle:0,compare:false};
+const $=id=>document.getElementById(id);
+const figA=$('fig-a'),figB=$('fig-b'),stage=$('stage'),angleIn=$('angle');
+const src=()=>`tryon/${st.compare||!st.worn?'mau_'+st.model:st.worn}_${st.angle}.webp`;
+function preload(id){for(let i=0;i<4;i++)new Image().src=`tryon/${id}_${i}.webp`}
+function tag(){
+  const look=LOOKS.find(l=>l.id===st.worn);
+  $('stage-tag').textContent=(st.compare||!look?L('Ảnh gốc','Original photo'):L(look.vi,look.en))+' · '+L('góc','view')+' '+(st.angle+1)+"/4";
+  figA.alt=$('stage-tag').textContent;
+}
+function show(){figA.src=src();tag()}
+function dress(){
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){show();return}
+  figB.src=figA.src;figB.hidden=false;figB.className='fig leave';
+  figA.className='fig';figA.src=src();void figA.offsetWidth;figA.className='fig dress';
+  const sh=$('sheen');sh.classList.remove('run');void sh.offsetWidth;sh.classList.add('run');
+  setTimeout(()=>{figB.hidden=true;figB.className='fig'},900);tag();
+}
+function renderRack(){
+  const rack=$('rack');rack.innerHTML='';
+  for(const [t,[vi,en]] of Object.entries(TYPES)){
+    const g=document.createElement('div');g.className='rack-group';g.dataset.type=t;
+    g.innerHTML=`<h3>${L(vi,en)}</h3><div class="swatches"></div>`;
+    const box=g.querySelector('.swatches');
+    const looks=LOOKS.filter(l=>l.t===t&&l.m===st.model);
+    for(const l of looks){
+      const b=document.createElement('button');b.type='button';b.className='sw';b.dataset.id=l.id;
+      b.setAttribute('aria-pressed',st.sel===l.id);b.setAttribute('aria-label',L(l.vi,l.en));b.title=L(l.vi,l.en);
+      b.innerHTML=`<img src="tryon/${l.id}_0.webp" alt="" loading="lazy">`;
+      b.onclick=()=>select(l.id);box.append(b);
+    }
+    if(!looks.length){ // no sample photo for this model -> AI fallback
+      const b=document.createElement('button');b.type='button';b.className='sw missing';b.dataset.id='missing-'+t;
+      b.setAttribute('aria-pressed',st.sel==='missing-'+t);
+      b.textContent=L('Chưa có ảnh mẫu – thử bằng AI','No sample yet – try with AI');
+      b.onclick=()=>select('missing-'+t);box.append(b);
+    }
+    rack.append(g);
+  }
+  updatePicked();
+}
+function updatePicked(){
+  const wear=$('wear'),look=LOOKS.find(l=>l.id===st.sel);
+  const missing=st.sel&&st.sel.startsWith('missing-');
+  $('picked-name').textContent=look?L(look.vi,look.en):missing?L(TYPES[st.sel.slice(8)][0],TYPES[st.sel.slice(8)][1]):L('Chưa chọn áo','Nothing selected');
+  wear.disabled=!st.sel;
+  wear.textContent=missing?L('Thử bằng AI','Try with AI'):L('Mặc thử','Try it on');
+  document.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===st.sel));
+  $('compare').disabled=!st.worn;
+}
+function select(id){st.sel=id;$('fallback').hidden=true;if(!id.startsWith('missing-'))preload(id);updatePicked()}
+$('wear').onclick=()=>{
+  if(st.sel.startsWith('missing-')){
+    const t=TYPES[st.sel.slice(8)],who=L('người mẫu nam','the male model');
+    $('fallback-text').textContent=L(`Nhóm chưa có ảnh mẫu ${t[0]} cho ${who}. Bạn có thể tải ảnh của mình lên Fashn.ai kèm ảnh áo để AI mặc thử.`,
+      `We don't have a ${t[1]} sample for ${who} yet. Upload your own photo and a garment image to Fashn.ai and let the AI dress you.`);
+    $('fallback').hidden=false;return;
+  }
+  st.worn=st.sel;st.compare=false;$('compare').setAttribute('aria-pressed',false);updatePicked();dress();
+};
+document.querySelectorAll('[data-model]').forEach(b=>b.onclick=()=>{
+  st.model=b.dataset.model;document.querySelectorAll('[data-model]').forEach(x=>x.setAttribute('aria-checked',x===b));
+  const keep=LOOKS.find(l=>l.id===st.worn&&l.m===st.model);
+  if(!keep){st.worn=null}
+  st.sel=null;$('fallback').hidden=true;st.compare=false;renderRack();dress();
+});
+$('compare').onclick=()=>{st.compare=!st.compare;$('compare').setAttribute('aria-pressed',st.compare);show()};
+function turn(d){st.angle=(st.angle+d+4)%4;angleIn.value=st.angle;show()}
+$('turn-l').onclick=()=>turn(-1);$('turn-r').onclick=()=>turn(1);
+angleIn.oninput=()=>{st.angle=+angleIn.value;show()};
+stage.onkeydown=e=>{if(e.key==='ArrowLeft'){e.preventDefault();turn(-1)}if(e.key==='ArrowRight'){e.preventDefault();turn(1)}};
+let dragX=null;
+stage.onpointerdown=e=>{dragX=e.clientX;stage.setPointerCapture(e.pointerId)};
+stage.onpointermove=e=>{if(dragX===null)return;const d=e.clientX-dragX;if(Math.abs(d)>45){turn(d>0?-1:1);dragX=e.clientX}};
+stage.onpointerup=stage.onpointercancel=()=>{dragX=null};
+// "Mặc thử áo này" buttons in the garment tabs
+document.querySelectorAll('.try-this').forEach(b=>b.onclick=()=>{
+  const t=b.dataset.type,look=LOOKS.find(l=>l.t===t&&l.m===st.model)||LOOKS.find(l=>l.t===t);
+  if(look.m!==st.model)document.querySelector(`[data-model=${look.m}]`).click();
+  select(look.id);$('thu-do').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  setTimeout(()=>$('wear').click(),650);
+});
+window.studioRender=()=>{renderRack();tag()};
+renderRack();show();['mau_nu','mau_nam'].forEach(preload);
+
+// ---- page motion ----
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bar=document.createElement('div');bar.className='progress';document.body.prepend(bar);
+const hdr=document.querySelector('.top'),archImg=document.querySelector('.arch');
+let ticking=false;
+addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{
+  const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  bar.style.transform=`scaleX(${h>0?y/h:0})`;hdr.classList.toggle('scrolled',y>10);
+  if(!reduceMotion&&y<innerHeight)archImg.style.transform=`translateY(${y*.12}px)`;
+  ticking=false})},{passive:true});
+if(!reduceMotion&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('main section:not(.hero) h2, main section .lede, .facts li, .ben, .wardrobe, .media video, .studio-grid, .own, .places li, .map iframe, .ticket, .event, #reg-form, .quotes blockquote, .ways li, .team')
+    .forEach(el=>{const sib=[...el.parentElement.children].filter(x=>x.tagName===el.tagName);el.style.setProperty('--i',Math.max(0,sib.indexOf(el)));el.classList.add('rv');io.observe(el)});
+  // count-up for survey figures
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+    const el=e.target,target=parseFloat(el.textContent.replace(',','.')),dec=el.textContent.includes(',')?1:0,t0=performance.now();
+    const step=t=>{const p=Math.min(1,(t-t0)/1200),v=target*(1-Math.pow(1-p,3));el.textContent=v.toFixed(dec).replace('.',',')+'%';if(p<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step)}),{threshold:.6});
+  document.querySelectorAll('.facts strong').forEach(el=>cio.observe(el));
+}
+</script>
+</body>
+</html>
